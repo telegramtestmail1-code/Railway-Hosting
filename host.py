@@ -45,11 +45,11 @@ def keep_alive():
 # --- End Flask Keep Alive ---
 
 # --- Configuration ---
-TOKEN = '8824826204:AAEWiMizQ9HtpIFdhXnvgdKyXGlT5S0bbAI' # Replace with your actual token
-OWNER_ID = 8411474708 # Replace with your Owner ID
-ADMIN_ID = 8411474708 # Replace with your Admin ID (can be same as Owner)
-YOUR_USERNAME = '@SLAYER_KI_MAA_PELNE_WALA' # Replace with your Telegram username (without the @)
-UPDATE_CHANNEL = 'https://t.me/@TCS_OP' # Replace with your update channel link
+TOKEN = '8646385216:AAHscuA1L1oY0uW7t49bxshDgMzTlPuoZOw' # Replace with your actual token
+OWNER_ID = 8300072133 # Replace with your Owner ID
+ADMIN_ID = 8300072133 # Replace with your Admin ID (can be same as Owner)
+YOUR_USERNAME = '@REVENGEKING199' # Replace with your Telegram username (without the @)
+UPDATE_CHANNEL = 'https://t.me/@FytResult' # Replace with your update channel link
 
 # Folder setup - using absolute paths
 BASE_DIR = os.path.abspath(os.path.dirname(__file__)) # Get script's directory
@@ -294,13 +294,13 @@ def attempt_install_pip(module_name, message):
         logger.info(f"Module '{module_name}' is core. Skipping pip install.")
         return False 
     try:
-        bot.reply_to(message, f"BOT SOURCE CODE @TCS_OP 🐍 Module `{module_name}` not found. Installing `{package_name}`...", parse_mode='Markdown')
+        bot.reply_to(message, f"BOT SOURCE CODE @FytResult 🐍 Module `{module_name}` not found. Installing `{package_name}`...", parse_mode='Markdown')
         command = [sys.executable, '-m', 'pip', 'install', package_name]
         logger.info(f"Running install: {' '.join(command)}")
         result = subprocess.run(command, capture_output=True, text=True, check=False, encoding='utf-8', errors='ignore')
         if result.returncode == 0:
             logger.info(f"Installed {package_name}. Output:\n{result.stdout}")
-            bot.reply_to(message, f"BOT SOURCE CODE @TCS_OP ✅ Package `{package_name}` (for `{module_name}`) installed.", parse_mode='Markdown')
+            bot.reply_to(message, f"BOT SOURCE CODE @FytResult ✅ Package `{package_name}` (for `{module_name}`) installed.", parse_mode='Markdown')
             return True
         else:
             error_msg = f"❌ Failed to install `{package_name}` for `{module_name}`.\nLog:\n```\n{result.stderr or result.stdout}\n```"
@@ -322,7 +322,7 @@ def attempt_install_npm(module_name, user_folder, message):
         result = subprocess.run(command, capture_output=True, text=True, check=False, cwd=user_folder, encoding='utf-8', errors='ignore')
         if result.returncode == 0:
             logger.info(f"Installed {module_name}. Output:\n{result.stdout}")
-            bot.reply_to(message, f"BOT SOURCE CODE @TCS_OP ✅ Node package `{module_name}` installed locally.", parse_mode='Markdown')
+            bot.reply_to(message, f"BOT SOURCE CODE @FytResult ✅ Node package `{module_name}` installed locally.", parse_mode='Markdown')
             return True
         else:
             error_msg = f"❌ Failed to install Node package `{module_name}`.\nLog:\n```\n{result.stderr or result.stdout}\n```"
